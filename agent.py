@@ -6,13 +6,15 @@ load_dotenv()
 
 import anthropic
 
-from tools import TOOLS, compute_alpha_power
+from tools import TOOLS, compute_band_power
 
 client = anthropic.Anthropic()
 MODEL = "claude-sonnet-5-5"
 
 # Tool name (what the LLM says) -> real Python function
-TOOL_FUNCTIONS = {"compute_alpha_power": compute_alpha_power}
+from tools import TOOLS, compute_band_power
+
+TOOL_FUNCTIONS = {"compute_band_power": compute_band_power}
 
 SYSTEM = (
     "You are an EEG analysis assistant. Always use the tools to get "
@@ -25,34 +27,38 @@ def run_agent(question, max_turns=5):
 
     for turn in range(max_turns):
         reply = client.messages.create(
-            model=MODEL,
-            max_tokens=1000,
-            system=SYSTEM,
-            tools=TOOLS,
-            messages=messages,
+            model=MODEL, max_tokens=4000, system=SYSTEM,   # was 1000
+            tools=TOOLS, messages=messages,
         )
+        print(f"[turn {turn + 1}] stop_reason = {reply.stop_reason}")
 
         # 1. Save the LLM's reply in the history
         messages.append({"role": "assistant", "content": reply.content})
 
-        # 2. No tool requested -> it's done
+        # 2a. Cut off -> say so clearly
+        if reply.stop_reason == "max_tokens":
+            return "Stopped: the reply was cut off. Raise max_tokens."
+
+        # 2b. No tool requested -> it's done
         if reply.stop_reason != "tool_use":
             return "".join(b.text for b in reply.content if b.type == "text")
-
         # 3. Run every tool it asked for
         results = []
         for block in reply.content:
             if block.type == "tool_use":
                 print(f"[turn {turn + 1}] running {block.name} {block.input}")
-                func = TOOL_FUNCTIONS[block.name]
-                output = func(**block.input)
-                results.append(
-                    {
-                        "type": "tool_result",
-                        "tool_use_id": block.id,
-                        "content": json.dumps(output),
-                    }
-                )
+                func = TOOL_FUNCTIONS.get(block.name)
+                try:
+                    output = func(**block.input) if func else \
+                             {"error": f"unknown tool {block.name}"}
+                except Exception as e:
+                    output = {"error": f"{type(e).__name__}: {e}"}
+                results.append({
+                    "type": "tool_result",
+                    "tool_use_id": block.id,
+                    "content": json.dumps(output),
+                    "is_error": "error" in output,   # tells the LLM it failed
+                })
 
         # 4. Send all results back in one message
         messages.append({"role": "user", "content": results})
@@ -61,8 +67,7 @@ def run_agent(question, max_turns=5):
 
 
 if __name__ == "__main__":
-    q = (
-        "Is alpha power higher with eyes closed than with eyes open? "
-        "Use the occipital channels."
-    )
+    import sys
+    q = sys.argv[1] if len(sys.argv) > 1 else \
+        "Is alpha power higher with eyes closed than with eyes open?"
     print("\nANSWER:\n", run_agent(q))
