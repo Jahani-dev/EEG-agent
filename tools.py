@@ -60,8 +60,10 @@ TOOLS = [{
         "eyes_open = baseline run 1, eyes_closed = baseline run 2. "
         "Bands: delta 1-4 Hz, theta 4-8, alpha 8-12, beta 13-30. "
         "Returns absolute power (uV^2/Hz) and relative power (share of "
-        "1-40 Hz power). If the result has an 'error' field, read it, "
-        "fix the input, and try again."
+        "1-40 Hz power). If the result has an 'error' field because of a typo or format "
+        "problem, fix it and try again. If the user asked for something that "
+        "does not exist in the dataset (a channel or subject), do NOT "
+        "substitute another one. Tell the user and suggest options."
     ),
     "input_schema": {
         "type": "object",

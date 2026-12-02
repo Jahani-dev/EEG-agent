@@ -24,6 +24,7 @@ SYSTEM = (
 
 def run_agent(question, max_turns=5):
     messages = [{"role": "user", "content": question}]
+    calls = []   # record of every tool call
 
     for turn in range(max_turns):
         reply = client.messages.create(
@@ -37,11 +38,15 @@ def run_agent(question, max_turns=5):
 
         # 2a. Cut off -> say so clearly
         if reply.stop_reason == "max_tokens":
-            return "Stopped: the reply was cut off. Raise max_tokens."
+            return {"answer": "Stopped: the reply was cut off. Raise max_tokens.",
+                    "tool_calls": calls}
 
         # 2b. No tool requested -> it's done
         if reply.stop_reason != "tool_use":
-            return "".join(b.text for b in reply.content if b.type == "text")
+            return {"answer": "".join(b.text for b in reply.content
+                                      if b.type == "text"),
+                    "tool_calls": calls}
+
         # 3. Run every tool it asked for
         results = []
         for block in reply.content:
@@ -59,11 +64,13 @@ def run_agent(question, max_turns=5):
                     "content": json.dumps(output),
                     "is_error": "error" in output,   # tells the LLM it failed
                 })
+                calls.append({"name": block.name, "input": block.input,
+                              "output": output})
 
         # 4. Send all results back in one message
         messages.append({"role": "user", "content": results})
 
-    return "Stopped: reached max_turns."
+    return {"answer": "Stopped: reached max_turns.", "tool_calls": calls}
 
 
 if __name__ == "__main__":

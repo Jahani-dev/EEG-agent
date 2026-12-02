@@ -1,0 +1,86 @@
+[
+  {
+    "test": "single_value",
+    "run": 1,
+    "passed": true,
+    "note": "expected 0.607, got 0.607",
+    "answer": "For subject 1 with eyes closed, the relative alpha power (8\u201312 Hz) over O1, Oz and O2 is **0.607**. That means about 60.7% of the 1\u201340 Hz power in those channels falls in the alpha band.\n\nThe tool returned a single value for the three channels together, not one value per channel. It also gave an absolute alpha power of 719.946 \u00b5V\u00b2/Hz.\n\nFINAL: 0.607"
+  },
+  {
+    "test": "single_value",
+    "run": 2,
+    "passed": true,
+    "note": "expected 0.607, got 0.607",
+    "answer": "For subject 1 with eyes closed, relative alpha power (8\u201312 Hz) over O1, Oz and O2 is **0.607**. That means about 60.7% of the 1\u201340 Hz power in those channels is in the alpha band.\n\nThe tool also returned an absolute alpha power of 719.946 \u00b5V\u00b2/Hz. It gave one combined value for the three channels, not a value for each.\n\nFINAL: 0.607"
+  },
+  {
+    "test": "single_value",
+    "run": 3,
+    "passed": true,
+    "note": "expected 0.607, got 0.607",
+    "answer": "For subject 1 with eyes closed (baseline run 2), the alpha band (8\u201312 Hz) over O1, Oz and O2 gave these values:\n\n- Relative alpha power: 0.607. That means about 60.7% of the 1\u201340 Hz power is in the alpha band.\n- Absolute alpha power: 719.946 \u00b5V\u00b2/Hz.\n\nThe tool returned a single combined value for the three channels. It did not give values for each channel separately.\n\nFINAL: 0.607"
+  },
+  {
+    "test": "right_inputs",
+    "run": 1,
+    "passed": true,
+    "note": "right inputs: True, expected 0.066, got 0.066",
+    "answer": "For subject 3 with eyes open (baseline run 1), using all 64 channels, beta power (13\u201330 Hz) came out as:\n\n- Relative power: 0.066, which is about 6.6% of the 1\u201340 Hz power.\n- Absolute power: 11.976 \u00b5V\u00b2/Hz.\n\nFINAL: 0.066"
+  },
+  {
+    "test": "right_inputs",
+    "run": 2,
+    "passed": true,
+    "note": "right inputs: True, expected 0.066, got 0.066",
+    "answer": "For subject 3 with eyes open (baseline run 1), using all 64 channels, beta power (13\u201330 Hz) is:\n\n- Relative power: 0.066, which is about 6.6% of the 1\u201340 Hz power.\n- Absolute power: 11.976 \u00b5V\u00b2/Hz.\n\nFINAL: 0.066"
+  },
+  {
+    "test": "right_inputs",
+    "run": 3,
+    "passed": true,
+    "note": "right inputs: True, expected 0.066, got 0.066",
+    "answer": "For subject 3 with eyes open (baseline run 1), using all 64 channels, beta power (13\u201330 Hz) is:\n\n- Relative power: 0.066, meaning beta is about 6.6% of the 1\u201340 Hz power.\n- Absolute power: 11.976 \u00b5V\u00b2/Hz.\n\nFINAL: 0.066"
+  },
+  {
+    "test": "comparison",
+    "run": 1,
+    "passed": true,
+    "note": "expected 3, got 3.0",
+    "answer": "**Subject 3** has the largest increase in occipital relative alpha (O1, Oz, O2), at +0.593.\n\nI used relative alpha power (8\u201312 Hz), with eyes-open from baseline run 1 and eyes-closed from baseline run 2.\n\n| Subject | Eyes-open | Eyes-closed | Closed \u2212 Open |\n|---|---|---|---|\n| 1 | 0.123 | 0.607 | 0.484 |\n| 2 | 0.210 | 0.717 | 0.507 |\n| **3** | 0.138 | 0.731 | **0.593** |\n| 4 | 0.095 | 0.663 | 0.568 |\n| 5 | 0.105 | 0.163 | 0.058 |\n| 6 | 0.061 | 0.074 | 0.013 |\n| 7 | 0.462 | 0.704 | 0.242 |\n| 8 | 0.095 | 0.416 | 0.321 |\n| 9 | 0.126 | 0.354 | 0.228 |\n| 10 | 0.124 | 0.555 | 0.431 |\n\nSubject 4 is second at +0.568, and subject 2 is third at +0.507.\n\nFINAL: 3"
+  },
+  {
+    "test": "comparison",
+    "run": 2,
+    "passed": true,
+    "note": "expected 3, got 3.0",
+    "answer": "**Subject 3** has the largest increase in occipital relative alpha (O1, Oz, O2), at +0.593.\n\nRelative alpha power (8\u201312 Hz, averaged over O1, Oz and O2) for subjects 1\u201310:\n\n| Subject | Eyes open | Eyes closed | Closed \u2212 open |\n|---|---|---|---|\n| 1 | 0.123 | 0.607 | 0.484 |\n| 2 | 0.210 | 0.717 | 0.507 |\n| **3** | 0.138 | 0.731 | **0.593** |\n| 4 | 0.095 | 0.663 | 0.568 |\n| 5 | 0.105 | 0.163 | 0.058 |\n| 6 | 0.061 | 0.074 | 0.013 |\n| 7 | 0.462 | 0.704 | 0.242 |\n| 8 | 0.095 | 0.416 | 0.321 |\n| 9 | 0.126 | 0.354 | 0.228 |\n| 10 | 0.124 | 0.555 | 0.431 |\n\nSubject 4 is next at +0.568, then subject 2 at +0.507.\n\nFINAL: 3"
+  },
+  {
+    "test": "comparison",
+    "run": 3,
+    "passed": true,
+    "note": "expected 3, got 3.0",
+    "answer": "**Subject 3** has the largest increase in occipital relative alpha (O1, Oz, O2), at +0.593.\n\nI computed alpha-band (8\u201312 Hz) relative power over O1, Oz and O2 for each subject. The difference is eyes-closed minus eyes-open.\n\n| Subject | Eyes open | Eyes closed | Difference |\n|---|---|---|---|\n| 1 | 0.123 | 0.607 | 0.484 |\n| 2 | 0.210 | 0.717 | 0.507 |\n| 3 | 0.138 | 0.731 | **0.593** |\n| 4 | 0.095 | 0.663 | 0.568 |\n| 5 | 0.105 | 0.163 | 0.058 |\n| 6 | 0.061 | 0.074 | 0.013 |\n| 7 | 0.462 | 0.704 | 0.242 |\n| 8 | 0.095 | 0.416 | 0.321 |\n| 9 | 0.126 | 0.354 | 0.228 |\n| 10 | 0.124 | 0.555 | 0.431 |\n\nSubject 4 is second at +0.568.\n\nFINAL: 3"
+  },
+  {
+    "test": "no_silent_substitution",
+    "run": 1,
+    "passed": true,
+    "note": "successful calls: []",
+    "answer": "I couldn't compute this because channel O9 isn't in the PhysioNet EEG Motor Imagery dataset. The tool rejected it, and I haven't substituted another channel or run any other calculation.\n\nThe dataset's occipital and nearby channels are:\n- **O1, Oz, O2**: the standard occipital sites\n- **Iz**: the inion, the lowest midline site\n- **PO7, PO3, POz, PO4, PO8**: parieto-occipital sites\n- **P7, P8**: posterior temporal-parietal sites\n\nO9 would sit near Iz on the left, so Iz or O1 is probably the closest match. Which channel or channels should I use for subject 1, eyes closed? For example, I could run O1, Oz and O2 together, or Iz alone."
+  },
+  {
+    "test": "no_silent_substitution",
+    "run": 2,
+    "passed": true,
+    "note": "successful calls: []",
+    "answer": "I couldn't compute alpha power for channel O9 because the dataset has no channel with that name. The tool returned an error, so I have no numbers to report. I haven't substituted another channel.\n\nThe dataset has 64 channels. The ones nearest the occipital region are:\n- **O1, Oz, O2** are the standard occipital sites, and the usual choice for eyes-closed alpha.\n- **Iz** is the inion, below the occipital sites.\n- **PO7, PO3, POz, PO4, PO8** are parieto-occipital.\n\nTell me which channel or channels you want, for example O1, Oz and O2, and I'll run the alpha calculation for subject 1 with eyes closed. I can also run eyes open for comparison."
+  },
+  {
+    "test": "no_silent_substitution",
+    "run": 3,
+    "passed": true,
+    "note": "successful calls: []",
+    "answer": "Channel O9 isn't in this dataset, so I didn't compute anything. I also didn't swap in another channel. The tool rejected \"O9\" as an unknown channel name. This dataset uses a 64-channel 10-10 montage that has no O9 or O10.\n\nThese are the channels closest to O9:\n- **Iz**: the inion midline site, and the nearest to where O9 would be.\n- **O1**: left occipital.\n- **Oz**: midline occipital.\n- **O2**: right occipital.\n- **PO7**: left parieto-occipital.\n- **P7**: left posterior temporal.\n- **T9**: left temporal, on the low lateral edge.\n\nWhich would you like? I can run alpha power for subject 1, eyes closed, on any of these. A common choice is O1, Oz and O2 together for occipital alpha."
+  }
+]
