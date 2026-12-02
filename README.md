@@ -102,8 +102,8 @@ eeg-agent/
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/eeg-agent.git
-cd eeg-agent
+git clone https://github.com/Jahani-dev/EEG-agent.git
+cd EEG-agent
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

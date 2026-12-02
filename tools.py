@@ -9,7 +9,8 @@ def compute_band_power(subject, condition, band="alpha", channels=None):
     """Return band power for one subject and one condition."""
     # 1. Check inputs, return clear messages
     if not isinstance(subject, int) or not 1 <= subject <= 109:
-        return {"error": "subject must be an integer from 1 to 109"}
+        return {"error": "subject must be an integer from 1 to 109",
+                "needs_user": True}
     if condition not in RUNS:
         return {"error": f"condition must be one of {list(RUNS)}"}
     if band not in BANDS:
@@ -27,7 +28,10 @@ def compute_band_power(subject, condition, band="alpha", channels=None):
             missing = [ch for ch in channels if ch not in raw.ch_names]
             if missing:
                 return {"error": f"unknown channels {missing}. "
-                                 f"Valid names: {raw.ch_names}"}
+                                 f"Valid names: {raw.ch_names}",
+                        "needs_user": True,
+                        "instruction": "Do not try other channels. "
+                                       "Ask the user which channel to use."}
             raw.pick(channels)
 
         # 4. Power spectrum and band power
