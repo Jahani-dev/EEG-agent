@@ -1,0 +1,4 @@
+mne
+anthropic
+python-dotenv
+matplotlib
