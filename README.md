@@ -134,4 +134,4 @@ PhysioNet EEG Motor Movement/Imagery Dataset: https://physionet.org/content/eegm
 
 ## Author
 
-Sahar (Meli) Jahani, Ph.D.
+Sahar Jahani, Ph.D.
